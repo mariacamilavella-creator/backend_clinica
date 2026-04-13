@@ -12,27 +12,28 @@ export const getNota = async (req, res) => {
     .select('*')
     .eq('id_nota', req.params.id)
     .single()
-  if (error) return res.status(404).json({ error: 'Nota clínica no encontrada' })
+
+  if (error) return res.status(404).json({ error: 'No encontrado' })
   res.json(data)
 }
 
 export const createNota = async (req, res) => {
-  const { id_paciente, id_medico, fecha, descripcion, tipo } = req.body
   const { data, error } = await supabase
     .from('notas_clinicas')
-    .insert([{ id_paciente, id_medico, fecha, descripcion, tipo }])
+    .insert([req.body])
     .select()
+
   if (error) return res.status(500).json({ error: error.message })
   res.status(201).json(data[0])
 }
 
 export const updateNota = async (req, res) => {
-  const { descripcion, tipo, fecha } = req.body
   const { data, error } = await supabase
     .from('notas_clinicas')
-    .update({ descripcion, tipo, fecha })
+    .update(req.body)
     .eq('id_nota', req.params.id)
     .select()
+
   if (error) return res.status(500).json({ error: error.message })
   res.json(data[0])
 }
@@ -42,6 +43,7 @@ export const deleteNota = async (req, res) => {
     .from('notas_clinicas')
     .delete()
     .eq('id_nota', req.params.id)
+
   if (error) return res.status(500).json({ error: error.message })
-  res.json({ message: 'Nota clínica eliminada' })
+  res.json({ message: 'Eliminado' })
 }

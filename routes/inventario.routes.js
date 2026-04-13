@@ -1,13 +1,18 @@
 import { Router } from 'express'
 import {
-  getInventario, getItem, createItem, updateItem, deleteItem
+  getInventarios,
+  getInventario,
+  createInventario,
+  updateInventario,
+  deleteInventario
 } from '../controllers/inventario.controller.js'
 
 const router = Router()
-router.get('/', getInventario)
-router.get('/:id', getItem)
-router.post('/', createItem)
-router.put('/:id', updateItem)
-router.delete('/:id', deleteItem)
+
+router.get('/', getInventarios)
+router.get('/:id', getInventario)
+router.post('/', createInventario)
+router.put('/:id', updateInventario)
+router.delete('/:id', deleteInventario)
 
 export default router
